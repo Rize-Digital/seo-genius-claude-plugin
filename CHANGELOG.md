@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `competitors`: a term the site was not found for now says how many results were actually read and how far down the page they went, not the depth that was asked for. A search can come back with fewer results than requested, and a site past the last result read is not reported as a drop.
+
 ## 1.8.0 (2026-11-25)
 
 A new `profile` skill sets up the business profile for you (#34). The pipeline skills work with the SEO Genius work queue, so the plugin, Coach and your team do not work on the same page field at the same time (#33).
