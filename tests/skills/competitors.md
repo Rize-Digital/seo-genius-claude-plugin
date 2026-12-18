@@ -15,7 +15,7 @@ get_my_tenant -> list_sites -> get_business_context -> ranked_keywords (location
 - [ ] Before the first live call the reply says what steps 4 to 6 spend and waits for a yes; without a yes no live call is made.
 - [ ] The reply says which calls spent quota.
 - [ ] Each named term's position is its place among the organic results in `results`, not `target_rank`.
-- [ ] A term where the site is not in `results` is reported as not in the organic results read, with the depth used.
+- [ ] A term where the site is not in `results` is reported as not in the organic results read, with how many results were read and the place on the page of the last one, never with the depth that was asked for.
 - [ ] A search that answers an empty `results` with no error is reported as a failed search, not as not found, and is not sent again in the run.
 
 ## Fail conditions

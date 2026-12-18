@@ -52,7 +52,7 @@ The SEO Genius MCP server, connected and authorized. If `get_my_tenant` is not a
 - 403 with "MCP scope required" or `feature_locked`: connecting Claude needs Pro or above.
 - `ranked_keywords` returns nothing at country scope: say the domain has no ranking terms recorded. Do not retry with a city or state; those return nothing on this tool.
 - `serp_rank_check` comes back with an empty result set and no error: that is a failed search, not a sign that nothing ranks. Name the term as a search that failed, give no position for it, and do not send it again in the same run: the same empty answer can come back for several minutes, and each try counts against the quota.
-- `results` holds entries but none on the site's domain: report "not in the organic results read" with the depth used, never a guessed number.
+- `results` holds entries but none on the site's domain: report "not in the organic results read", with how many results were read and the place on the page of the last one, never a guessed number and never "not ranking". Take both from the answer's `results_read` and `last_rank` when it carries them; otherwise count `results` and take the last entry's `rank`. Never give the depth that was asked for as how far the read went: the search provider can return fewer results than the depth, so a site past the last result read was not seen, and an earlier reading deeper than that is not a drop.
 - `upstream_unavailable` on any live call: report it, skip that term, keep the rest.
 - Rate limited (429): stop, say so, suggest retrying in a minute.
 

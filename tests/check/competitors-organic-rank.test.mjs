@@ -38,7 +38,9 @@ test("competitors: the live position is the place among the organic results, rea
 test("competitors: the table heads the column Organic position, and a site missing from results that has entries is not found", () => {
   const md = skill("competitors");
   assert.match(section(md, "Output"), /Keyword \| Organic position \| Ranking URL \| Top three on the page \| Location \| Checked at/);
-  assert.match(section(md, "If something is missing"), /`results` holds entries but none on the site's domain: report "not in the organic results read" with the depth used, never a guessed number\./);
+  assert.match(section(md, "If something is missing"), /`results` holds entries but none on the site's domain: report "not in the organic results read", with how many results were read and the place on the page of the last one, never a guessed number and never "not ranking"\./);
+  // The depth asked for is not how far the read went: a search can come back shorter.
+  assert.match(section(md, "If something is missing"), /Never give the depth that was asked for as how far the read went/);
 });
 
 // An empty `results` from a search that answered with no error is a failed search, not
